@@ -1,0 +1,268 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>For You 2027</title>
+<meta name="claude:search" content="An animated New Year 2027 surprise story. Open an envelope, move through chapters about cars, coffee, food, exams and wishes, then hold a heart to start fireworks.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+/* a night-time story, one chapter per screen */
+:root{color-scheme:dark;--sky:#130a2b;--mid:#3d1a55;--low:#8a3566;--ink:#fff4f0;--rose:#ff6f9c;--gold:#ffd27a;--paper:#fff5ec;--text:#3b2142}
+html,body{min-height:100%}
+body{background:linear-gradient(var(--sky),var(--mid) 60%,var(--low)) fixed;color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#back{z-index:0}#front{z-index:3}
+main{position:relative;z-index:1;max-width:440px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#clock{color:var(--gold);font-size:.9rem;font-variant-numeric:tabular-nums}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.dots i{width:8px;height:8px;border-radius:9px;background:#fff4;transition:width .3s}
+.dots i.on{width:26px;background:var(--rose)}
+section{display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:28px;animation:in .8s ease}
+@keyframes in{from{transform:translateY(24px) scale(.97);opacity:.2}}
+h1,h2{font:700 clamp(2.4rem,11vw,3.3rem)/1.15 "Dancing Script",cursive;margin:0;color:var(--gold);text-shadow:0 0 24px #ffd27a66;text-wrap:balance}
+p{margin:0}
+button{font:700 1rem "Nunito Sans",system-ui,sans-serif;cursor:pointer;border:0;border-radius:99px;padding:14px 30px;background:var(--rose);color:var(--sky);box-shadow:0 0 26px #ff6f9c88}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.env{position:relative;width:min(300px,100%);aspect-ratio:3/2;padding:0;border-radius:12px;background:var(--paper);box-shadow:0 22px 50px #0008;animation:float 3s ease-in-out infinite;margin-block:30px}
+.env svg{position:absolute;inset:0;width:100%;height:100%}
+.seal{position:absolute;left:50%;top:56%;translate:-50% -50%;width:66px;height:66px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-size:1.8rem;animation:beat 1.2s infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
+@keyframes beat{15%{scale:1.15}30%{scale:1}}
+.letter{background:var(--paper);color:var(--text);border-radius:8px;padding:26px 22px;text-align:left;box-shadow:0 22px 50px #0007;rotate:-1deg;display:flex;flex-direction:column;gap:14px}
+.letter p{animation:in 1s ease backwards}
+.letter p:nth-child(2){animation-delay:.7s}.letter p:nth-child(3){animation-delay:1.4s}.letter p:nth-child(4){animation-delay:2.1s;font:700 1.7rem "Dancing Script",cursive}
+.card{width:100%;background:#ffffff14;border:1px solid #ffd27a55;border-radius:22px;overflow:hidden}
+.card p{padding:12px 18px 18px}
+.card svg{display:block;width:100%;height:auto}
+.wheel{animation:spin .6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{rotate:360deg}}
+.lines{stroke-dasharray:30 22;animation:move .5s linear infinite}
+@keyframes move{to{stroke-dashoffset:-52}}
+.bob{animation:bob .5s ease-in-out infinite}
+@keyframes bob{50%{translate:0 2px}}
+.steam{animation:steam 2.4s ease-in-out infinite}
+.steam:nth-of-type(2){animation-delay:.8s}.steam:nth-of-type(3){animation-delay:1.6s}
+@keyframes steam{0%{translate:0 10px;opacity:0}50%{opacity:1}100%{translate:0 -18px;opacity:0}}
+.food{display:flex;justify-content:space-around;padding-top:22px;font-size:2.8rem}
+.food span{animation:float 2s ease-in-out infinite}
+.food span:nth-child(2){animation-delay:.3s}.food span:nth-child(3){animation-delay:.6s}.food span:nth-child(4){animation-delay:.9s}
+.wishes{display:flex;justify-content:center;gap:14px}
+.wishes button{width:76px;height:76px;padding:0;border-radius:50%;font-size:2rem;background:#ffffff1c;border:1px solid var(--gold);animation:float 3s ease-in-out infinite}
+.wishes button:nth-child(2){animation-delay:.5s}.wishes button:nth-child(3){animation-delay:1s}
+.wishes button.done{background:var(--gold)}
+#wish{min-height:3.4em;font:700 1.8rem/1.4 "Dancing Script",cursive}
+#heart{width:170px;height:170px;border-radius:50%;padding:0;font-size:5rem;touch-action:none;user-select:none;-webkit-user-select:none;background:conic-gradient(var(--gold) var(--p,0%),#ffffff22 0);animation:beat 1.2s infinite}
+#final{display:flex;flex-direction:column;gap:12px}
+#env.burning{animation:none}
+.char,.fire{position:absolute;inset:0;pointer-events:none;clip-path:polygon(0 0,0 0,0 0)}
+.char{background:#3a1405}.fire{background:#ff9a2e;filter:drop-shadow(0 0 8px #ff6a00)}
+.bouquet{width:min(320px,100%);height:auto}
+.bloom{transform-box:fill-box;transform-origin:center;animation:bloom 1.2s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes bloom{from{scale:0;rotate:-120deg}}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.why button{min-height:128px;border-radius:18px;padding:12px;background:#ffffff18;color:var(--ink);border:1px solid var(--rose);box-shadow:none;font-size:.95rem}
+.why button.done{background:var(--paper);color:var(--text);animation:flip .5s}
+@keyframes flip{from{transform:rotateY(90deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<canvas id="back" aria-hidden="true"></canvas><canvas id="front" aria-hidden="true"></canvas>
+<main>
+ <p id="clock"></p>
+ <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+ <section>
+  <h1>Something just for you</h1>
+  <button class="env" id="env" aria-label="Burn the envelope open">
+   <svg viewBox="0 0 300 200"><path d="M0 200L150 90L300 200" fill="none" stroke="#e8c3cf" stroke-width="2"/><path d="M0 0L150 115L300 0Z" fill="#ffe1e6"/></svg>
+   <span class="seal">💗</span><span class="char"></span><span class="fire"></span>
+  </button>
+  <p id="hint">Tap the seal and watch it burn 🔥</p>
+ </section>
+
+ <section hidden>
+  <h2>My special one</h2>
+  <div class="letter">
+   <p>A new year is almost here, and I wanted its very first wish to be yours.</p>
+   <p>Any day you smile becomes a good day. I hope 2027 is full of them.</p>
+   <p>I made this little world with your favourite things in it.</p>
+   <p>Come and see 🤍</p>
+  </div>
+  <button class="next">I have something for you</button>
+ </section>
+
+ <section hidden>
+  <h2>Flowers for you</h2>
+  <svg class="bouquet" id="bouquet" viewBox="0 0 300 320" role="img" aria-label="A blooming bouquet"></svg>
+  <p>Real ones fade. These stay fresh, just like how special you are to me.</p>
+  <button class="next">So pretty, next</button>
+ </section>
+
+ <section hidden>
+  <h2>Things you love</h2>
+  <div class="card">
+   <svg viewBox="0 0 360 170" role="img" aria-label="A car driving under the moon">
+    <circle cx="300" cy="38" r="20" fill="#ffe9b8"/><circle cx="291" cy="32" r="18" fill="#3a1d55"/>
+    <path d="M0 120L60 85L120 120L200 75L290 120L360 95V170H0Z" fill="#2a1244"/>
+    <rect y="130" width="360" height="40" fill="#160a28"/><path class="lines" d="M0 160H360" stroke="#ffd27a" stroke-width="3"/>
+    <g class="bob"><path d="M95 128Q97 108 122 105L145 82Q150 78 160 78H205Q214 79 222 88L238 106Q266 110 268 128V138H95Z" fill="#ff6f9c"/><path d="M148 104L162 87H180V104ZM188 87H206L222 104H188Z" fill="#bfe8ff"/><circle cx="262" cy="120" r="5" fill="#ffe9b8"/></g>
+    <g class="wheel"><circle cx="132" cy="140" r="16" fill="#0b0514"/><path d="M122 140H142M132 130V150" stroke="#fff4f0" stroke-width="3"/></g>
+    <g class="wheel"><circle cx="232" cy="140" r="16" fill="#0b0514"/><path d="M222 140H242M232 130V150" stroke="#fff4f0" stroke-width="3"/></g>
+   </svg>
+   <p>One day, a long drive in your dream car, your songs playing and nowhere we need to be.</p>
+  </div>
+  <div class="card">
+   <svg viewBox="0 0 360 160" role="img" aria-label="A steaming cup of coffee">
+    <g fill="none" stroke="#fff4f0" stroke-width="5" stroke-linecap="round"><path class="steam" d="M155 55q-12-14 0-26t0-20"/><path class="steam" d="M180 55q-12-14 0-26t0-20"/><path class="steam" d="M205 55q-12-14 0-26t0-20"/></g>
+    <path d="M130 66H230V105Q230 140 180 140T130 105Z" fill="#fff5ec"/><path d="M230 78Q262 78 258 98T226 116" fill="none" stroke="#fff5ec" stroke-width="10"/>
+    <ellipse cx="180" cy="66" rx="50" ry="8" fill="#7a4a33"/><text x="180" y="115" text-anchor="middle" font-size="28" fill="#ff6f9c">♥</text>
+    <ellipse cx="180" cy="145" rx="80" ry="9" fill="#ffd27a"/>
+   </svg>
+   <p>So many more cups together, and talks that last long after the coffee gets cold.</p>
+  </div>
+  <div class="card">
+   <div class="food" aria-hidden="true"><span>🍕</span><span>🍔</span><span>🍜</span><span>🍰</span></div>
+   <p>A lifetime of trying new places and sharing plates. And yes, the last bite is yours.</p>
+  </div>
+  <button class="next">Next</button>
+ </section>
+
+ <section hidden>
+  <h2>Why you're special</h2>
+  <p>Tap each card</p>
+  <div class="why">
+   <button data-t="Your smile can fix my whole day.">Your smile 🌸</button>
+   <button data-t="You care in small ways that mean a lot.">Your heart 💞</button>
+   <button data-t="You keep going, even when things get hard.">Your strength ✨</button>
+   <button data-t="There is nobody else like you. Not even close.">Just you 👑</button>
+  </div>
+  <button class="next">Next</button>
+ </section>
+
+ <section hidden>
+  <h2>For your exams</h2>
+  <div class="letter">
+   <p>May Allah make every paper easy for you, keep your mind calm, help you remember all you studied, and reward your hard work with the result you wish for. Ameen.</p>
+   <p>I believe in you, and I'll be cheering for you.</p>
+  </div>
+  <button id="lantern">🏮 Send this dua to the sky</button>
+  <button class="next">Next</button>
+ </section>
+
+ <section hidden>
+  <h2>Three wishes</h2>
+  <p>Tap each star</p>
+  <div class="wishes">
+   <button aria-label="First wish" data-w="May every morning of yours begin with peace 🌅">⭐</button>
+   <button aria-label="Second wish" data-w="May the dream in your heart come true 🌙">⭐</button>
+   <button aria-label="Third wish" data-w="May we make many more memories together 🫶">⭐</button>
+  </div>
+  <p id="wish" aria-live="polite"></p>
+  <button class="next">One last thing</button>
+ </section>
+
+ <section hidden>
+  <h2>And one more thing…</h2>
+  <p>I don't just want you in my new year. I want you in my future too. Through exams and dreams, coffee and long drives, I hope we stay together, In Sha Allah.</p>
+  <button id="heart" aria-label="Press and hold the heart">💖</button>
+  <div id="final" aria-live="polite">Press and hold the heart</div>
+ </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const end=new Date(2027,0,1).getTime();
+function tick(){
+ const d=Math.max(0,Math.floor((end-Date.now())/1000)),z=n=>String(n).padStart(2,"0");
+ $("clock").textContent=d?`2027 arrives in ${z(Math.floor(d/3600))}:${z(Math.floor(d/60)%60)}:${z(d%60)}`:"Happy New Year 2027 🎉";
+ if(d)setTimeout(tick,1000);
+}
+tick();
+const B=$("back"),F=$("front"),b=B.getContext("2d"),f=F.getContext("2d");
+let W,H,parts=[];
+const rnd=Math.random;
+const stars=Array.from({length:90},()=>[rnd(),rnd(),rnd()*1.6+.3,rnd()*6]);
+const hearts=Array.from({length:14},()=>[rnd(),rnd(),10+rnd()*14,.0004+rnd()*.0008]);
+function sky(t){
+ b.clearRect(0,0,W,H);b.fillStyle="#fff4f0";
+ for(const [x,y,r,o] of stars){b.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+o));b.beginPath();b.arc(x*W,y*H,r,0,7);b.fill()}
+ b.globalAlpha=.3;b.fillStyle="#ff6f9c";
+ for(const h of hearts){if(!calm)h[1]-=h[3];if(h[1]<-.05)h[1]=1.05;b.font=h[2]+"px serif";b.fillText("♥",h[0]*W,h[1]*H)}
+ b.globalAlpha=1;
+}
+function size(){W=B.width=F.width=innerWidth;H=B.height=F.height=innerHeight;sky(0)}
+function loop(t){
+ sky(t);f.clearRect(0,0,W,H);
+ parts=parts.filter(p=>p.life>0);
+ for(const p of parts){
+  p.x+=p.dx;p.y+=p.dy;p.dy+=p.g;p.life-=p.fade;f.globalAlpha=Math.max(0,Math.min(1,p.life));
+  if(p.t){f.font="46px serif";f.fillText(p.t,p.x,p.y)}else{f.fillStyle=p.c;f.beginPath();f.arc(p.x,p.y,2.6,0,7);f.fill()}
+ }
+ f.globalAlpha=1;requestAnimationFrame(loop);
+}
+addEventListener("resize",size);size();if(!calm)requestAnimationFrame(loop);
+function burst(px=W*(.15+rnd()*.7),py=H*(.12+rnd()*.45)){
+ if(calm)return;
+ const c=["#ff6f9c","#ffd27a","#9be7ff","#fff4f0","#c9a2ff"][rnd()*5|0];
+ for(let i=0;i<70;i++){const a=i/70*6.283,v=1+rnd()*3.5;parts.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,g:.035,life:1,fade:.012,c})}
+}
+const show=n=>{for(let i=0;i<n;i++)setTimeout(()=>burst(),i*300)};
+const pages=all("section"),dots=all(".dots i");let at=0;
+function advance(){
+ pages[at].hidden=true;dots[at].className="";at++;
+ pages[at].hidden=false;dots[at].className="on";scrollTo(0,0);
+ if(at===1)show(3);
+}
+all(".next").forEach(el=>el.onclick=advance);
+all(".why button").forEach(el=>el.onclick=()=>{
+ el.textContent=el.dataset.t;el.classList.add("done");
+});
+const env=$("env");
+env.onclick=()=>{
+ if(calm)return advance();
+ env.disabled=true;env.classList.add("burning");$("hint").textContent="Your letter is waiting inside…";
+ const char=env.querySelector(".char"),fire=env.querySelector(".fire"),t0=performance.now();
+ const wave=(x,t,y)=>y+Math.sin(x*.21+t/130)*3+Math.sin(x*.53-t/90)*2;
+ (function step(t){
+  const k=Math.min(1,(t-t0)/3000),y=106-k*120,xs=[...Array(26)].map((_,i)=>i*4);
+  const edge=d=>xs.map(x=>`${x}% ${wave(x,t,y-d)}%`);
+  const band=(a,z)=>`polygon(${[...edge(a),...edge(z).reverse()]})`;
+  env.style.clipPath=`polygon(-20% -20%,120% -20%,${edge(0).reverse()})`;
+  fire.style.clipPath=band(0,4);char.style.clipPath=band(4,13);
+  const r=env.getBoundingClientRect();
+  if(k<1)for(let i=0;i<7;i++){const x=rnd()*100;parts.push({x:r.left+r.width*x/100,y:r.top+r.height*wave(x,t,y)/100,dx:rnd()-.5,dy:-.6-rnd()*2.2,g:-.01,life:.8,fade:.018,c:["#ffd27a","#ff9a2e","#ff5a1f"][rnd()*3|0]})}
+  if(k<1)requestAnimationFrame(step);else setTimeout(advance,500);
+ })(t0);
+};
+// bouquet: stems, wrap, then flowers that bloom one by one
+function bouquet(){
+ const heads=[[150,60,"#ff6f9c"],[95,85,"#ffd27a"],[205,85,"#c9a2ff"],[65,140,"#ff9fbd"],[125,130,"#fff4f0"],[185,135,"#ff4f7e"],[238,140,"#ffd27a"]];
+ $("bouquet").innerHTML=heads.map(([x,y])=>`<path d="M150 270Q${x} 220 ${x} ${y}" fill="none" stroke="#5fae78" stroke-width="5"/>`).join("")
+ +heads.map(([x,y,c],i)=>`<g class="bloom" style="animation-delay:${i*.35}s">${[0,60,120,180,240,300].map(a=>`<ellipse cx="${x}" cy="${y-19}" rx="14" ry="21" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join("")}<circle cx="${x}" cy="${y}" r="11" fill="#7a3b4a"/></g>`).join("")
+ +'<path d="M70 195L150 312L230 195Q150 235 70 195Z" fill="#fff5ec"/><path d="M150 262q-40-25-42 0t42 0q40 25 42 0t-42 0" fill="#ff6f9c"/>';
+}
+bouquet();
+$("lantern").onclick=()=>{
+ if(!calm)for(let i=0;i<6;i++)parts.push({x:W*(.1+rnd()*.75),y:H+i*50,dx:rnd()*.6-.3,dy:-1.6-rnd(),g:0,life:4,fade:.008,t:"🏮"});
+ $("lantern").textContent="Dua sent. Ameen 🤲";
+};
+all(".wishes button").forEach(el=>el.onclick=()=>{
+ $("wish").textContent=el.dataset.w;el.classList.add("done");
+ const r=el.getBoundingClientRect();burst(r.x+r.width/2,r.y);
+});
+let p=0,timer=0;const heart=$("heart");
+function stop(){clearInterval(timer);timer=0}
+function hold(e){
+ e.preventDefault();if(timer||p>=100)return;
+ timer=setInterval(()=>{
+  p+=4;heart.style.setProperty("--p",p+"%");
+  if(p>=100){
+   stop();$("final").innerHTML="<h2>You are very, very special to me 🤍</h2><p>Happy New Year 2027</p>";
+   show(14);setInterval(()=>{if(!document.hidden)burst()},1400);
+  }
+ },60);
+}
+heart.addEventListener("pointerdown",hold);
+heart.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")hold(e)});
+["pointerup","pointerleave","pointercancel","keyup"].forEach(n=>heart.addEventListener(n,stop));
+heart.addEventListener("contextmenu",e=>e.preventDefault());
+</script>
+
+</body></html>
